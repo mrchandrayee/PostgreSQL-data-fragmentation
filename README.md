@@ -1,111 +1,115 @@
 # PostgreSQL Data Fragmentation Project
 
-This project implements data partitioning approaches using PostgreSQL, focusing on horizontal fragmentation strategies including range and round-robin partitioning. The implementation is containerized using Docker for easy deployment and testing.
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-14-blue)
+![Python](https://img.shields.io/badge/Python-3.9-green)
+![Docker](https://img.shields.io/badge/Docker-Enabled-blue)
+![License](https://img.shields.io/badge/License-Custom-yellow)
 
-## Features
+A sophisticated implementation of horizontal data fragmentation techniques in PostgreSQL, focusing on range and round-robin partitioning strategies. This project demonstrates advanced database partitioning concepts in a containerized environment.
 
-### 1. Range Partitioning
-- Implements PostgreSQL's native range partitioning
-- Handles country-based partitioning with proper range management
-- Includes default partition for values outside defined ranges
-- Automatically distributes data based on partition keys
+## 🚀 Features
 
-### 2. Round-Robin Partitioning
-- Custom implementation using PostgreSQL triggers
-- Even distribution across multiple partitions
-- Sequence-based distribution mechanism
-- Unified view access to partitioned data
+### Range Partitioning
+- Leverages PostgreSQL's native range partitioning capabilities
+- Implements country-based partitioning with precise range boundaries
+- Includes intelligent default partition handling
+- Optimizes query performance through partition pruning
 
-### 3. Data Loading
-- Efficient CSV data loading
-- Dynamic table creation based on CSV structure
-- Transaction management and error handling
-- Support for large datasets
+### Round-Robin Partitioning
+- Custom implementation using PostgreSQL triggers and sequences
+- Ensures balanced data distribution across multiple partitions
+- Provides transparent access through unified view
+- Maintains data integrity with transaction management
 
-## Project Structure
+### Data Management
+- Streamlined CSV data ingestion pipeline
+- Dynamic schema adaptation based on input data
+- Comprehensive error handling and logging
+- Support for large-scale datasets
+
+## 📂 Project Structure
 
 ```
 .
 ├── data/
 │   └── customers.csv
-├── assignment4.py
-├── test_fragmentation.py
-├── Dockerfile
-├── Dockerfile.python
-├── docker-compose.yml
-├── init.sql
-└── requirements.txt
+├── assignment4.py          # Core implementation of fragmentation logic
+├── test_fragmentation.py   # Test suite for verification
+├── Dockerfile              # PostgreSQL container configuration
+├── Dockerfile.python       # Python application container
+├── docker-compose.yml      # Multi-container orchestration
+├── init.sql                # Database initialization script
+└── requirements.txt        # Python dependencies
 ```
 
-## Setup Instructions
+## 🔧 Setup & Installation
 
-1. Prerequisites:
-   - Docker
-   - Docker Compose
+### Prerequisites
+- Docker Engine (20.10+)
+- Docker Compose (2.0+)
 
-2. Running the Project:
-   ```bash
-   # Clean up any existing containers
-   docker-compose down -v
+### Deployment
+```bash
+# Stop any existing containers and remove volumes
+docker-compose down -v
 
-   # Build and start containers
-   docker-compose up --build
-   ```
+# Build and start the containers
+docker-compose up --build
+```
 
-## Implementation Details
+## 💻 Implementation Details
 
-### Range Partitioning
-- Partitions data based on country names
-- Range definitions:
-  - A-E: First partition
-  - F-L: Second partition
-  - M-S: Third partition
-  - T-Z: Fourth partition (including default)
+### Range Partitioning Strategy
+Data is partitioned based on country names with the following ranges:
+- **Partition 1**: Countries A-E
+- **Partition 2**: Countries F-L
+- **Partition 3**: Countries M-S
+- **Partition 4**: Countries T-Z and any outliers
 
-### Round-Robin Partitioning
-- Distributes data evenly across 4 partitions
-- Uses triggers and sequences for distribution
-- Maintains data balance across partitions
+### Round-Robin Distribution
+- Evenly distributes records across 4 balanced partitions
+- Uses a sequence-based assignment algorithm
+- Maintains consistent access performance regardless of partition
 
-## Testing
+## 🧪 Testing & Verification
 
-The project includes comprehensive tests demonstrating:
-- Data loading functionality
-- Range partitioning operation
-- Round-robin partitioning effectiveness
-- Data distribution verification
+The included test suite demonstrates:
+- Data loading functionality and integrity
+- Range partition boundary handling
+- Round-robin distribution balance
+- Cross-partition query performance
 
-## Environment Configuration
+## ⚙️ Configuration Options
 
-### PostgreSQL Container
-- PostgreSQL 14
-- Superuser permissions
-- Health checks enabled
-- Persistent volume storage
+### Database Environment
+- PostgreSQL 14 with optimized configuration
+- Persistent volume storage for data durability
+- Health monitoring for reliability
 
-### Python Application Container
-- Python 3.9
-- Required dependencies via requirements.txt
-- PostgreSQL client tools
-- Automatic database connection management
+### Application Environment
+- Python 3.9 runtime
+- Dependency management via requirements.txt
+- Connection pooling for efficient database access
 
-## Development
+## 🛠️ Development Guidelines
 
-To extend or modify the project:
+### Extending Functionality
+1. Modify partition definitions in test_fragmentation.py
+2. Update core functionality in assignment4.py
+3. Run tests to verify changes
 
-1. Modify Partitioning Logic:
-   - Update range definitions in test_fragmentation.py
-   - Modify partition count in round-robin implementation
+### Contributing
+Contributions are welcome! Please refer to our contribution guidelines.
 
-2. Add New Features:
-   - Extend assignment4.py with new functions
-   - Add corresponding tests in test_fragmentation.py
+## 👤 Author
 
-## Author and License
+Developed by Chandrayee  
+© 2025 All Rights Reserved
 
-Developed by Chandrayee
-Copyright © 2025
+## 📜 License
 
-## Acknowledgments
+This project is licensed under a custom license - see the [LICENSE.txt](LICENSE.txt) file for details.
 
-Special thanks to the PostgreSQL community for the excellent documentation and support.
+## 🙏 Acknowledgments
+
+Special thanks to the PostgreSQL community for their excellent documentation and support.
